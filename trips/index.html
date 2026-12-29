@@ -3,111 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f4f0">
+<meta name="theme-color" content="#fffdf9">
 <title>Amber 的旅行</title>
 <meta name="claude:search" content="Amber 的旅遊行程合集：把東京輕井澤草津、九州熊本自駕、札幌滑雪三趟旅程整併成一個手機好翻的簡約網站，每趟旅程、每一天用色塊區隔，附缺漏檢查清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;900&family=Cormorant+Garamond:wght@600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f6f4f0;--card:#fff;--ink:#1f2422;--mute:#5d6560;--line:#e3e0da;
---sapporo:#2f5a8f;--kyushu:#8a5a10;--tokyo:#1f4a3f;--red:#c0392b;--amber:#a86400}
+:root{color-scheme:light;--bg:#fffdf9;--card:#fff;--ink:#1f1d1a;--mute:#5a554d;--line:#e8e1d5;
+--sapporo:#2f5a8f;--kyushu:#8a5a10;--tokyo:#1f4a3f;--red:#c4573a;--amber:#a86400}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.7 "M PLUS Rounded 1c","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 .app{max-width:640px;margin:0 auto;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h1,h2,h3,h4{line-height:1.3;margin:0;text-wrap:balance}
+.serif{font-family:"Noto Serif TC",serif;font-weight:900}
 .mute{color:var(--mute)}
 /* 首頁 */
-.top{padding:calc(28px + env(safe-area-inset-top,0px)) 20px 8px}
-.top h1{font-size:28px;font-weight:800;letter-spacing:.04em}
-.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.group{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.12em;margin:26px 20px 10px}
-.trip{display:block;margin:0 16px 12px;border-radius:16px;padding:20px;color:#fff;text-decoration:none;background:var(--c);position:relative}
-.trip .y{font-size:13px;opacity:.85;letter-spacing:.1em}
-.trip h2{font-size:24px;font-weight:800;margin:4px 0 2px}
-.trip .d{font-size:15px;opacity:.92}
-.trip .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{font-size:13px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
-.chip.warn{background:#fff;color:var(--c);font-weight:700}
-.trip .go{position:absolute;right:18px;top:20px;font-size:22px;opacity:.8}
-.block{margin:0 16px 12px;border-radius:16px;background:var(--card);padding:18px 20px;border:1px solid var(--line)}
+.top{padding:calc(30px + env(safe-area-inset-top,0px)) 20px 22px;border-bottom:2px solid var(--ink)}
+.top h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:34px}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px;font-weight:500}
+.next{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-weight:500}
+.next b{font-family:"Cormorant Garamond",serif;font-size:50px;line-height:1;color:var(--red)}
+.group{font-size:14px;font-weight:800;letter-spacing:.1em;margin:26px 20px 10px}
+.trip{display:flex;align-items:center;gap:14px;margin:0 18px 12px;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--c);text-decoration:none}
+.trip .dot{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.trip .y{font-size:12px;color:var(--mute);font-weight:700}
+.trip h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;margin:1px 0}
+.trip .d{font-size:13px;color:var(--mute)}
+.trip .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px;background:var(--c);color:#fff}
+.chip.soft{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.chip.warn{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.trip .go{margin-left:auto;font-size:22px;font-weight:800;color:var(--c)}
+.block{display:block;margin:0 18px 12px;border-radius:16px;background:var(--card);padding:16px 18px;border:2px solid var(--ink);text-decoration:none}
 /* 旅程頁 */
-.hd{background:var(--c);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 20px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;margin-left:-4px;border:0;background:none;color:#fff;font-size:15px;text-decoration:none}
-.hd h1{font-size:28px;font-weight:800;margin-top:6px}
-.hd .en{font-size:13px;opacity:.85;letter-spacing:.08em}
+.hd{padding:calc(10px + env(safe-area-inset-top,0px)) 20px 20px;border-bottom:2px solid var(--ink)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;margin-left:-4px;font-size:15px;font-weight:700;text-decoration:none;color:var(--c)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tagrow span{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--c);color:#fff}
+.tagrow span.soft{background:var(--ink)}
+.hd h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:32px;margin-top:10px}
+.hd .en{font-size:13px;color:var(--mute);font-weight:500;letter-spacing:.04em}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.facts div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;font-size:14px}
-.facts b{display:block;font-size:12px;font-weight:500;opacity:.85}
-.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.facts div{border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700}
+.facts b{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;border:0;background:none;min-height:48px;padding:0 12px;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--c)}
-.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;min-height:48px;padding:0 12px;font-size:15px;font-weight:500;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:800;border-bottom-color:var(--c)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip a{flex:none;min-width:52px;min-height:48px;padding:6px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center;text-decoration:none;font-size:13px;line-height:1.3}
-.strip a b{display:block;font-size:15px}
-.strip a.today{background:var(--c);color:#fff;border-color:var(--c)}
-.day{margin:14px 16px 0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);scroll-margin-top:60px}
-.dh{background:var(--c);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:baseline}
-.day:nth-of-type(even) .dh{background:color-mix(in srgb,var(--c) 82%,#000)}
-.dh .n{font-size:13px;font-weight:700;opacity:.9;white-space:nowrap}
-.dh h3{font-size:18px;font-weight:800}
-.dh .dt{font-size:13px;opacity:.9;margin-left:auto;white-space:nowrap}
-.db{padding:14px 16px 16px}
-.sub{font-size:14px;color:var(--mute);margin:0 0 8px}
-.mv{font-size:14px;background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:10px;padding:8px 12px;margin:0 0 10px}
-.mv+.mv{margin-top:-4px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.tl li:first-child{border-top:0}
-.tl .t{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums;font-size:15px}
-.tl .lab{grid-column:1/-1;font-weight:700;color:var(--c);font-size:14px;padding-top:6px}
-.tl small{display:block;color:var(--mute);font-size:14px;line-height:1.6}
+.strip a{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:12px;line-height:1.15;font-weight:700}
+.strip a b{font-size:12px;font-weight:800;color:var(--c)}
+.strip a.today{background:var(--c);color:#fff;border-color:var(--c)}.strip a.today b{color:#fff}
+.day{margin:22px 18px 0;padding-bottom:20px;border-bottom:2px dashed var(--line);scroll-margin-top:64px}
+.dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dh .n{font-size:12px;font-weight:800;background:var(--c);color:#fff;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.dh .dt{font-size:13px;color:var(--mute);font-weight:500}
+.day h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;margin:8px 0 2px}
+.sub{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.mv{font-size:14px;font-weight:500;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;margin:8px 0 10px}
+.tl{list-style:none;margin:6px 0 0;padding:0 0 0 24px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;border-left:3px solid var(--c)}
+.tl li{position:relative;padding:7px 0 9px;font-size:15px;font-weight:500}
+.tl li::before{content:"";position:absolute;left:-24px;top:12px;width:15px;height:15px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c)}
+.tl li.lab::before{display:none}
+.tl .t{display:block;font-weight:800;color:var(--c);font-size:15px;font-variant-numeric:tabular-nums}
+.tl .lab{font-weight:800;color:var(--c);font-size:14px}
+.tl small{display:block;color:var(--mute);font-size:13.5px;line-height:1.6;font-weight:400}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tags span{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--mute)}
-.stay{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--c) 45%,#fff);font-size:14px}
-.stay b{font-size:12px;color:var(--c);display:block}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
-summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--c);cursor:pointer;list-style:none}
+.tags span{font-size:12px;padding:1px 8px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute);font-weight:500}
+.stay{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;font-weight:500}
+.stay b{font-size:12px;display:inline-block;margin-right:8px;opacity:.85}
+.stay a.map{color:#fff;text-decoration-color:#fff}.stay a.map::after{color:#fff}
+details{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:0 14px}
+summary{min-height:46px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";margin-left:auto}
+summary::after{content:"＋";margin-left:auto;color:var(--c)}
 details[open] summary::after{content:"－"}
+details[open]{padding-bottom:12px}
 .rich{font-size:15px}
-.rich h3{font-size:17px;margin:16px 0 6px}
-.rich h4{font-size:15px;margin:14px 0 4px}
-.rich h4.plan{color:#fff;background:var(--c);display:inline-block;padding:2px 10px;border-radius:6px;font-size:14px;margin-top:18px}
+.rich h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;margin:16px 0 6px}
+.rich h4{font-size:15px;font-weight:800;margin:14px 0 4px}
+.rich h4.plan{color:#fff;background:var(--c);display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;margin-top:18px}
 .rich p{margin:6px 0}
 .rich ol,.rich ul{margin:6px 0;padding-left:1.3em}
 .rich li{margin:4px 0}
 .rich .note{color:var(--mute);font-size:14px}
-.rich .lead{font-weight:700}
-.rich .warn,.warnbox{background:#fbecea;border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
-.rich .spot{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}
-.rich a{color:var(--c);overflow-wrap:anywhere}
-a.map{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--c);text-underline-offset:3px;text-decoration-thickness:2px}
-a.map::after{content:" ↗";font-size:.75em;color:var(--c)}
-.u{display:inline-block;color:var(--red);font-size:12px;border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:1.5;white-space:nowrap}
-.sec{margin:14px 16px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.sec>h2{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-size:16px;padding:10px 16px}
-.sec>.in{padding:12px 16px 16px}
-.fl{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.rich .lead{font-weight:800}
+.rich .warn,.warnbox{background:#fbece6;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;font-weight:500}
+.rich .spot{border-top:1.5px dashed var(--line);padding-top:6px;margin-top:10px}
+.rich a{color:var(--c);overflow-wrap:anywhere;font-weight:500}
+.u{display:inline-block;color:var(--red);font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:0 6px;line-height:1.5;white-space:nowrap}
+.sec{margin:18px 18px 0;border-radius:16px;background:var(--card);border:2px solid var(--ink);overflow:hidden}
+.sec>h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;padding:12px 16px 0}
+.sec>.in{padding:6px 16px 16px}
+.fl{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1.5px dashed var(--line);font-size:15px}
 .fl:first-child{border-top:0}
-.fl b{color:var(--c)}
-.st{padding:10px 0;border-top:1px solid var(--line)}.st:first-child{border-top:0}
-.st h4{font-size:16px}.st .w{font-size:13px;color:var(--c);font-weight:700}
+.fl b{color:var(--c);font-weight:800}
+.st{padding:10px 0;border-top:1.5px dashed var(--line)}.st:first-child{border-top:0}
+.st h4{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px}.st .w{font-size:12px;color:var(--c);font-weight:800}
 .st p{margin:2px 0;font-size:14px;color:var(--mute)}
-.gap{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.gap{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1.5px dashed var(--line);font-size:15px}
 .gap:first-child{border-top:0}
-.lv{font-size:12px;font-weight:700;border-radius:6px;padding:2px 0;text-align:center;align-self:start;color:#fff;background:var(--mute)}
-.lv.錯誤,.lv.矛盾{background:var(--red)}.lv.缺漏{background:var(--amber)}.lv.待辦,.lv.待確認{background:#6b5ca5}.lv.已核對{background:#3d7a4f}
+.lv{font-size:12px;font-weight:800;border-radius:99px;padding:2px 0;text-align:center;align-self:start;color:#fff;background:var(--mute)}
+.lv.錯誤,.lv.矛盾{background:var(--red)}.lv.缺漏{background:var(--amber)}.lv.待辦,.lv.待確認{background:#5b4f99}.lv.已核對{background:#2f6b45}
 .gap small{display:block;color:var(--mute);font-size:13px}
-.pack label{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+.pack label{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1.5px dashed var(--line);cursor:pointer;font-weight:500}
 .pack label:first-child{border-top:0}
 .pack input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--c)}
 .pack input:checked+span{color:var(--mute);text-decoration:line-through}
 .foot{font-size:13px;color:var(--mute);margin:20px 20px 0}
+a.map{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--c);text-underline-offset:3px;text-decoration-thickness:2px;padding:6px 0}
+a.map::after{content:" ↗";font-size:.75em;color:var(--c)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -158,15 +169,18 @@ function status(t){
 function home(){
   document.title = 'Amber 的旅行';
   const up = DATA.trips.filter(t => d0(t.end) >= today), past = DATA.trips.filter(t => d0(t.end) < today);
-  const card = t => `<a class="trip" href="#${t.id}" style="--c:${C[t.id]}">
-    <div class="y">${esc(t.year)}・${esc(t.length)}</div><h2>${esc(t.name)}</h2><div class="d">${esc(t.dates)}</div>
-    <div class="row"><span class="chip">${status(t)}</span><span class="chip">${t.days.length} 個行程區塊</span>${open(t.id) ? `<span class="chip warn">${open(t.id)} 項要看</span>` : ''}</div>
+  const card = t => `<a class="trip" href="#${t.id}" style="--c:${C[t.id]}"><span class="dot"></span>
+    <div><div class="y">${esc(t.year)}・${esc(t.length)}</div><h2>${esc(t.name)}</h2><div class="d">${esc(t.dates)}</div>
+    <div class="row"><span class="chip">${status(t)}</span>${open(t.id) ? `<span class="chip warn">${open(t.id)} 項要看</span>` : ''}</div></div>
     <span class="go" aria-hidden="true">›</span></a>`;
-  app.innerHTML = `<header class="top"><h1>我的旅行</h1><p>${DATA.trips.length} 趟旅程・點色塊打開</p></header>
+  const nx = up.length ? up.reduce((a,b) => d0(a.start) < d0(b.start) ? a : b) : null;
+  const nd = nx ? Math.round((d0(nx.start) - today)/864e5) : 0;
+  app.innerHTML = `<header class="top"><h1>我的旅行</h1><p>${DATA.trips.length} 趟旅程・點卡片打開</p>
+    ${nx && nd > 0 ? `<div class="next"><b>${nd}</b><span>天後出發去${esc(nx.name.split(' ')[0])}</span></div>` : ''}</header>
     ${up.length ? `<div class="group">即將出發</div>${up.map(card).join('')}` : ''}
     ${past.length ? `<div class="group">已完成</div>${past.map(card).join('')}` : ''}
     <div class="group">檢查結果</div>
-    <a class="block" href="#gaps" style="display:block;text-decoration:none"><b>缺漏清單</b><div class="mute" style="font-size:14px">${DATA.gaps.filter(g=>!['已核對'].includes(g.level)).length} 項要看，依旅程分組 ›</div></a>
+    <a class="block" href="#gaps"><b class="serif" style="font-size:17px">缺漏清單</b><div class="mute" style="font-size:14px">${DATA.gaps.filter(g=>!['已核對'].includes(g.level)).length} 項要看，依旅程分組 ›</div></a>
     <p class="foot">合併自原本三個行程網頁，內容照原樣搬過來。標 <span class="u">不確定</span> 或 <span class="u">待補</span> 的地方需要再確認。</p>`;
 }
 function gapList(list){
@@ -174,21 +188,21 @@ function gapList(list){
 }
 function gapsPage(){
   document.title = '缺漏清單';
-  app.innerHTML = `<div class="hd" style="--c:#3a3f3c;background:#3a3f3c"><a class="back" href="#">‹ 全部旅程</a><h1>缺漏清單</h1><div class="en">程式自動檢查・2026/12/29</div></div>`
+  app.innerHTML = `<div class="hd" style="--c:#1f1d1a"><a class="back" href="#">‹ 全部旅程</a><h1>缺漏清單</h1><div class="en">程式自動檢查・2026/12/29</div></div>`
    + DATA.trips.map(t => `<section class="sec" style="--c:${C[t.id]}"><h2>${esc(t.name)}</h2><div class="in">${gapList(gapsOf(t.id).filter(g=>g.level!=='已核對'))}
    <details><summary>已核對沒問題的項目</summary>${gapList(gapsOf(t.id).filter(g=>g.level==='已核對'))}</details></div></section>`).join('');
 }
 function dayHTML(t, d, i){
-  const items = d.items.map(it => it.label ? `<li><span class="lab">${esc(it.title)}</span></li>` :
-    `<li><span class="t">${it.time ? esc(it.time) : '<span class="u">待補</span>'}</span><div>${it.title}${it.desc ? `<small>${it.desc}</small>` : ''}${it.tags && it.tags.length ? `<div class="tags">${it.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></li>`).join('');
+  const items = d.items.map(it => it.label ? `<li class="lab"><span class="lab">${esc(it.title)}</span></li>` :
+    `<li><span class="t">${it.time ? esc(it.time) : '<span class="u">待補</span>'}</span>${it.title}${it.desc ? `<small>${it.desc}</small>` : ''}${it.tags && it.tags.length ? `<div class="tags">${it.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>` : ''}</li>`).join('');
   const guide = d.guide ? (d.guide.length < 260 && d.guide.includes('warn') ? `<div class="rich" style="margin-top:12px">${d.guide}</div>` :
     `<details><summary>${t.id === 'kyushu-2026' ? '景點介紹' : '攻略與備案'}</summary><div class="rich">${d.guide}</div></details>`) : '';
   return `<article class="day" id="${t.id}-d${i}">
-    <div class="dh"><span class="n">DAY ${esc(d.num)}</span><h3>${esc(d.title)}</h3></div>
-    <div class="db"><p class="sub">${esc(d.date)}${d.sub ? '・' + esc(d.sub) : ''}</p>
+    <div class="dh"><span class="n">DAY ${esc(d.num)}</span><span class="dt">${esc(d.date)}${d.sub ? '・' + esc(d.sub) : ''}</span></div>
+    <h3>${esc(d.title)}</h3>
     ${d.move.filter(Boolean).map(m => `<div class="mv">${m}</div>`).join('')}
     ${items ? `<ul class="tl">${items}</ul>` : ''}
-    ${d.stay ? `<div class="stay"><b>住宿</b>${esc(d.stay)}</div>` : ''}${guide}</div></article>`;
+    ${d.stay ? `<div class="stay"><b>住宿</b>${esc(d.stay)}</div>` : ''}${guide}</article>`;
 }
 function trip(id, tab){
   const t = DATA.trips.find(x => x.id === id); if (!t) return home();
@@ -199,7 +213,7 @@ function trip(id, tab){
   if (tab === 'days'){
     const td = t.days.findIndex(d => { const m = d.date.match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/) || d.date.match(/(\w{3}) (\d{1,2})/); if (!m) return false;
       const mon = isNaN(m[1]) ? 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(m[1])/3+1 : +m[1]; const x = new Date(+t.year, mon-1, +m[2]); return x.getTime() === today.getTime(); });
-    body = `<nav class="strip" aria-label="跳到某一天">${t.days.map((d,i) => `<a href="#${t.id}--days--${i}" class="${i===td?'today':''}"><b>${esc(d.num)}</b>${esc((d.date.match(/\d{1,2}[\/月]\d{1,2}|\w{3} \d{1,2}/)||[''])[0].replace('月','/'))}</a>`).join('')}</nav>`
+    body = `<nav class="strip" aria-label="跳到某一天">${t.days.map((d,i) => `<a href="#${t.id}--days--${i}" class="${i===td?'today':''}" aria-label="Day ${esc(d.num)}"><b>${esc(d.num.length>3?d.num:'D'+d.num.replace(/^0/,''))}</b>${esc((d.date.match(/\d{1,2}[\/月]\d{1,2}|\w{3} \d{1,2}/)||[''])[0].replace('月','/').replace(/^(\w{3}) 0?/,(m,a)=>({NOV:'11/',JUN:'6/'}[a]||a+' ')))}</a>`).join('')}</nav>`
       + t.days.map((d,i) => dayHTML(t,d,i)).join('');
   } else if (tab === 'info'){
     body = `<section class="sec"><h2>航班</h2><div class="in">${t.flights.map(f => `<div class="fl"><b>${esc(f.dir)}</b><div><strong>${esc(f.code)}</strong>　${esc(f.time)}<div class="mute" style="font-size:14px">${esc(f.route)}</div></div></div>`).join('')}</div></section>
@@ -216,13 +230,14 @@ function trip(id, tab){
     body = `<section class="sec"><h2>${esc(x.title)}</h2><div class="in rich">${h}</div></section>`;
   }
   app.innerHTML = `<div style="--c:${C[t.id]}"><header class="hd"><a class="back" href="#">‹ 全部旅程</a>
-    <div class="en">${esc(t.en)}</div><h1>${esc(t.name)}</h1>
-    <div class="facts"><div><b>日期</b>${esc(t.dates)}</div><div><b>天數</b>${esc(t.length)}</div><div><b>同行／形式</b>${esc(t.who)}</div><div><b>狀態</b>${status(t)}</div></div></header>
+    <div class="tagrow"><span>${status(t)}</span><span class="soft">${esc(t.length)}</span></div>
+    <h1>${esc(t.name)}</h1><div class="en">${esc(t.en)}</div>
+    <div class="facts"><div><b>日期</b>${esc(t.dates)}</div><div><b>同行／形式</b>${esc(t.who)}</div></div></header>
     <nav class="tabs" role="tablist">${tabs.map(([k,v]) => `<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${esc(v)}${k==='gaps'&&open(t.id)?' '+open(t.id):''}</button>`).join('')}</nav>
     ${body}</div>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = t.id + '--' + b.dataset.tab; });
   app.querySelectorAll('[data-p]').forEach(c => c.onchange = () => { const ck = ls.get(t.id+'-pack', {}); ck[c.dataset.p] = c.checked; ls.set(t.id+'-pack', ck); });
-  if (t.id === 'sapporo-2027') mapLink(app);
+  if (t.id === 'sapporo-2027' && tab !== 'gaps') mapLink(app);
   const sel = app.querySelector('.tabs [aria-selected=true]'); if (sel) sel.scrollIntoView({inline:'center', block:'nearest'});
 }
 function route(){
