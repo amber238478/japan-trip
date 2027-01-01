@@ -233,11 +233,16 @@ function dayHTML(t, d, i){
     ${d.stay ? `<div class="stay"><b>住宿</b>${esc(d.stay)}</div>` : ''}${guide}</article>`;
 }
 
+const HERO={
+ 'sapporo-2027':{img:'https://commons.wikimedia.org/wiki/Special:FilePath/Odori_Park_Sapporo_Snow_Festival_2007.JPG?width=1600',alt:'札幌大通公園雪景',route:'台灣 → 札幌',pill:'機票住宿已訂',glass:'2 人',credit:'主視覺照片：大通公園雪景，Eckhard Pecher，<a href="https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>，CC BY 2.5。'},
+ 'kyushu-2026':{img:'https://commons.wikimedia.org/wiki/Special:FilePath/Kumamoto_castle_and_ginkgo.jpg?width=1600',alt:'熊本城與銀杏',route:'台灣 → 熊本',pill:'',glass:'',credit:'主視覺照片：熊本城與銀杏，Totti，<a href="https://commons.wikimedia.org/wiki/File:Kumamoto_castle_and_ginkgo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，CC BY-SA 4.0。'},
+ 'tokyo-2026':{img:'https://commons.wikimedia.org/wiki/Special:FilePath/Yubatake_(Kusatsu_Onsen).jpg?width=1600',alt:'草津溫泉湯畑',route:'台灣 → 東京・輕井澤・草津',pill:'',glass:'',credit:'主視覺照片：草津溫泉湯畑，おにく，<a href="https://commons.wikimedia.org/wiki/File:Yubatake_(Kusatsu_Onsen).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，CC0。'}};
 const DAYC=['#2f6fb2','#e08a1e','#d65a8a','#c9a227','#7a8794','#7b5ea7','#2e8b74','#b25a2f','#4a7ab5','#5b4f99'];
 function overviewHTML(t){
   const nodes=t.days.map((d,i)=>`<div class="node ${/不確定|未訂/.test(JSON.stringify(d))?'dash':''}" style="--dc:${DAYC[i%DAYC.length]}"><div class="dot2"></div><b>${esc(d.date)}</b><b>${esc(d.title)}</b><small>${esc(d.sub||'')}</small>${d.move.filter(Boolean).map(m=>`<div class="tags" style="justify-content:center"><span>${m.replace(/<[^>]+>/g,'')}</span></div>`).join('')}<small>${esc(d.stay||'')}</small></div>`).join('');
-  const orders=t.flights.map(f=>`<div class="ocard"><h4>${esc(f.dir)}・${esc(f.code)}<span class="stag">已確認</span></h4><p>${esc(f.time)}<br><span class="mute">${esc(f.route)}</span></p></div>`).join('')
-    + t.stays.map(x=>`<div class="ocard"><h4>${esc(x.name)}<span class="stag">已訂</span></h4><p>${esc(x.when)}・${esc(x.place)}<br>${esc(x.price)}<br><span class="mute">${esc(x.note)}</span></p></div>`).join('');
+  const past=d0(t.end)<today, ftag=past?'已完成':'已確認', stag2=past?'已完成':'已訂';
+  const orders=t.flights.map(f=>`<div class="ocard"><h4>${esc(f.dir)}・${esc(f.code)}<span class="stag">${ftag}</span></h4><p>${esc(f.time)}<br><span class="mute">${esc(f.route)}</span></p></div>`).join('')
+    + t.stays.map(x=>`<div class="ocard"><h4>${esc(x.name)}<span class="stag">${stag2}</span></h4><p>${esc(x.when)}・${esc(x.place)}<br>${esc(x.price)}<br><span class="mute">${esc(x.note)}</span></p></div>`).join('');
   const todo=gapsOf(t.id).filter(g=>!['已核對','提醒','版面'].includes(g.level));
   const packX=t.extra.find(x=>x.title==='行前清單');
   let pack='';
@@ -246,14 +251,14 @@ function overviewHTML(t){
     pack=`<section class="sec"><h2>準備清單 ${done}/${li.length}</h2><div class="in"><div style="height:8px;background:#e3eaf1;border-radius:99px;overflow:hidden"><div style="height:100%;width:${li.length?done/li.length*100:0}%;background:#2e8b74"></div></div><div class="pack">${li.map((x,i)=>`<label><input type="checkbox" data-p="${i}" ${ck[i]?'checked':''}><span>${x}</span></label>`).join('')}</div><p class="note">勾選只存在這支手機的瀏覽器。</p></div></section>`;}
   return `<section class="sec"><h2>行程骨架</h2><div class="in"><p class="legend">實線框＝已確定・虛線框＝待定</p><div class="skel">${nodes}</div></div></section>
   <section class="sec"><h2>訂單</h2><div class="in">${orders}</div></section>
-  <section class="sec"><h2>待辦重點</h2><div class="in">${gapList(todo)}</div></section>${pack}
-  <p class="credit">主視覺照片：大通公園雪景，Eckhard Pecher，<a href="https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>，CC BY 2.5。</p>`;
+  ${todo.length?`<section class="sec"><h2>待辦重點</h2><div class="in">${gapList(todo)}</div></section>`:''}${pack}
+  <p class="credit">${HERO[t.id].credit}</p>`;
 }
 function trip(id, tab){
   const t = DATA.trips.find(x => x.id === id); if (!t) return home();
   document.title = t.name;
-  tab = tab || (id==='sapporo-2027' ? 'overview' : 'days');
-  const tabs = [...(t.id==='sapporo-2027'?[['overview','總覽']]:[]),['days','每天'],['info',t.id==='sapporo-2027'?'機票交通・住宿':'航班住宿'],...(t.id==='sapporo-2027'?[['weather','天氣']]:[]),...(t.budget_html ? [['budget','預算']] : []),...t.extra.map((x,i)=>['x'+i, x.title.replace(/（.*/,'')]),...(t.tips_html ? [['tips','提醒']] : []),['gaps','缺漏']];
+  tab = tab || 'overview';
+  const tabs = [['overview','總覽'],['days','每天'],['info','機票交通・住宿'],...(t.id==='sapporo-2027'?[['weather','天氣']]:[]),...(t.budget_html ? [['budget','預算']] : []),...t.extra.map((x,i)=>['x'+i, x.title.replace(/（.*/,'')]),...(t.tips_html ? [['tips','提醒']] : []),['gaps','缺漏']];
   let body = '';
   if (tab === 'overview'){ body = overviewHTML(t); }
   else if (tab === 'weather'){ body = `<section class="sec"><h2>天氣</h2><div class="in rich"><p>出發前再查札幌與雪場天氣，滑雪日留意風速與纜車運行。</p><ul><li><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">日本氣象廳・北海道天氣</a></li><li><a href="https://www.snow-forecast.com/resorts/Sapporo-Teine/6day/mid" target="_blank" rel="noopener">手稻雪況預報</a></li><li><a href="https://www.snow-forecast.com/resorts/Sapporo-Kokusai/6day/mid" target="_blank" rel="noopener">札幌國際雪況預報</a></li></ul></div></section>`; }
@@ -276,14 +281,11 @@ function trip(id, tab){
       h = `<div class="pack">${li.map((p,i)=>`<label><input type="checkbox" data-p="${i}" ${ck[i]?'checked':''}><span>${p}</span></label>`).join('')}</div><p class="note">勾選只存在這支手機的瀏覽器。</p>`; }
     body = `<section class="sec"><h2>${esc(x.title)}</h2><div class="in rich">${h}</div></section>`;
   }
-  const head = t.id==='sapporo-2027' ? `<header class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Odori_Park_Sapporo_Snow_Festival_2007.JPG?width=1600" alt="札幌大通公園雪景"><div class="hero-in"><a class="back" href="#">‹ 全部旅程</a>
-    <div class="pills"><span class="pill">${status(t)}・機票住宿已訂</span><span class="pill glass">${esc(t.length)}・2 人</span></div>
-    <h1>台灣 → 札幌</h1><div class="sub2">${esc(t.dates)}・${esc(t.name)}・${esc(t.who)}・${esc(t.theme)}</div></div></header>`
-    : `<header class="hd"><a class="back" href="#">‹ 全部旅程</a>
-    <div class="tagrow"><span>${status(t)}</span><span class="soft">${esc(t.length)}</span></div>
-    <h1>${esc(t.name)}</h1><div class="en">${esc(t.en)}</div>
-    <div class="facts"><div><b>日期</b>${esc(t.dates)}</div><div><b>同行／形式</b>${esc(t.who)}</div></div></header>`;
-  app.innerHTML = `<div class="${t.id==='sapporo-2027'?'yz':''}" style="--c:${C[t.id]}">${head}
+  const hz=HERO[t.id];
+  const head = `<header class="hero"><img src="${hz.img}" alt="${hz.alt}"><div class="hero-in"><a class="back" href="#">‹ 全部旅程</a>
+    <div class="pills"><span class="pill">${status(t)}${hz.pill?'・'+hz.pill:''}</span><span class="pill glass">${esc(t.length)}${hz.glass?'・'+hz.glass:''}</span></div>
+    <h1>${hz.route}</h1><div class="sub2">${esc(t.dates)}・${esc(t.name)}・${esc(t.who)}・${esc(t.theme)}</div></div></header>`;
+  app.innerHTML = `<div class="yz" style="--c:${C[t.id]}">${head}
     <nav class="tabs" role="tablist">${tabs.map(([k,v]) => `<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${esc(v)}${k==='gaps'&&open(t.id)?' '+open(t.id):''}</button>`).join('')}</nav>
     ${body}</div>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = t.id + '--' + b.dataset.tab; });
