@@ -7,7 +7,7 @@
 <title>Amber 的旅行</title>
 <meta name="claude:search" content="Amber 的旅遊行程合集：把東京輕井澤草津、九州熊本自駕、札幌滑雪三趟旅程整併成一個手機好翻的簡約網站，每趟旅程、每一天用色塊區隔，附缺漏檢查清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;900&family=Cormorant+Garamond:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Cormorant+Garamond:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fffdf9;--card:#fff;--ink:#1f1d1a;--mute:#5a554d;--line:#e8e1d5;
 --sapporo:#2f5a8f;--kyushu:#8a5a10;--tokyo:#1f4a3f;--red:#c4573a;--amber:#a86400}
@@ -119,6 +119,34 @@ details[open]{padding-bottom:12px}
 .foot{font-size:13px;color:var(--mute);margin:20px 20px 0}
 a.map{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--c);text-underline-offset:3px;text-decoration-thickness:2px;padding:6px 0}
 a.map::after{content:" ↗";font-size:.75em;color:var(--c)}
+
+/* 札幌・湯澤式格式 */
+.yz{background:#eef2f6;margin:0 -0px;padding-bottom:24px}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#223}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,18,28,.82))}
+.hero-in{position:relative;z-index:1;padding:64px 20px 22px;width:100%}
+.hero .back{color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:#c0392b;color:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.pill.glass{background:rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:42px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero .sub2{margin-top:8px;font-size:15px;font-weight:500}
+.yz .tabs{background:#f7f9fb;border-bottom:1px solid #d7dee6}
+.yz .tabs button[aria-selected=true]{color:#16222e;border-bottom-color:#c0392b}
+.yz .sec{border:0;box-shadow:0 2px 10px rgba(30,50,70,.08);border-radius:18px}
+.skel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.node{border:2px solid var(--dc);border-radius:14px;padding:12px;text-align:center;background:#fff}
+.node.dash{border-style:dashed}
+.node .dot2{width:16px;height:16px;border-radius:50%;background:var(--dc);margin:0 auto 6px}
+.node b{display:block}
+.node small{color:var(--mute)}
+.legend{font-size:13px;color:var(--mute);text-align:right}
+.ocard{border:1px solid #dfe6ee;border-radius:14px;padding:14px;margin:10px 0;background:#fff}
+.ocard h4{font-family:"Noto Serif TC",serif;font-size:17px}
+.stag{display:inline-block;background:#e8f3ec;color:#256b3f;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700;margin-left:8px}
+.credit{font-size:12px;color:#7a8794;margin:16px 20px 0}
+@media(max-width:560px){.hero{min-height:380px}.hero h1{font-size:34px}.skel{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -204,13 +232,32 @@ function dayHTML(t, d, i){
     ${items ? `<ul class="tl">${items}</ul>` : ''}
     ${d.stay ? `<div class="stay"><b>住宿</b>${esc(d.stay)}</div>` : ''}${guide}</article>`;
 }
+
+const DAYC=['#2f6fb2','#e08a1e','#d65a8a','#c9a227','#7a8794','#7b5ea7','#2e8b74','#b25a2f','#4a7ab5','#5b4f99'];
+function overviewHTML(t){
+  const nodes=t.days.map((d,i)=>`<div class="node ${/不確定|未訂/.test(JSON.stringify(d))?'dash':''}" style="--dc:${DAYC[i%DAYC.length]}"><div class="dot2"></div><b>${esc(d.date)}</b><b>${esc(d.title)}</b><small>${esc(d.sub||'')}</small>${d.move.filter(Boolean).map(m=>`<div class="tags" style="justify-content:center"><span>${m.replace(/<[^>]+>/g,'')}</span></div>`).join('')}<small>${esc(d.stay||'')}</small></div>`).join('');
+  const orders=t.flights.map(f=>`<div class="ocard"><h4>${esc(f.dir)}・${esc(f.code)}<span class="stag">已確認</span></h4><p>${esc(f.time)}<br><span class="mute">${esc(f.route)}</span></p></div>`).join('')
+    + t.stays.map(x=>`<div class="ocard"><h4>${esc(x.name)}<span class="stag">已訂</span></h4><p>${esc(x.when)}・${esc(x.place)}<br>${esc(x.price)}<br><span class="mute">${esc(x.note)}</span></p></div>`).join('');
+  const todo=gapsOf(t.id).filter(g=>!['已核對','提醒','版面'].includes(g.level));
+  const packX=t.extra.find(x=>x.title==='行前清單');
+  let pack='';
+  if(packX){const ck=ls.get(t.id+'-pack',{});const li=[...packX.html.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
+    const done=li.filter((_,i)=>ck[i]).length;
+    pack=`<section class="sec"><h2>準備清單 ${done}/${li.length}</h2><div class="in"><div style="height:8px;background:#e3eaf1;border-radius:99px;overflow:hidden"><div style="height:100%;width:${li.length?done/li.length*100:0}%;background:#2e8b74"></div></div><div class="pack">${li.map((x,i)=>`<label><input type="checkbox" data-p="${i}" ${ck[i]?'checked':''}><span>${x}</span></label>`).join('')}</div><p class="note">勾選只存在這支手機的瀏覽器。</p></div></section>`;}
+  return `<section class="sec"><h2>行程骨架</h2><div class="in"><p class="legend">實線框＝已確定・虛線框＝待定</p><div class="skel">${nodes}</div></div></section>
+  <section class="sec"><h2>訂單</h2><div class="in">${orders}</div></section>
+  <section class="sec"><h2>待辦重點</h2><div class="in">${gapList(todo)}</div></section>${pack}
+  <p class="credit">主視覺照片：大通公園雪景，Eckhard Pecher，<a href="https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>，CC BY 2.5。</p>`;
+}
 function trip(id, tab){
   const t = DATA.trips.find(x => x.id === id); if (!t) return home();
   document.title = t.name;
-  tab = tab || 'days';
-  const tabs = [['days','每天'],['info','航班住宿'],...(t.budget_html ? [['budget','預算']] : []),...t.extra.map((x,i)=>['x'+i, x.title.replace(/（.*/,'')]),...(t.tips_html ? [['tips','提醒']] : []),['gaps','缺漏']];
+  tab = tab || (id==='sapporo-2027' ? 'overview' : 'days');
+  const tabs = [...(t.id==='sapporo-2027'?[['overview','總覽']]:[]),['days','每天'],['info',t.id==='sapporo-2027'?'機票交通・住宿':'航班住宿'],...(t.id==='sapporo-2027'?[['weather','天氣']]:[]),...(t.budget_html ? [['budget','預算']] : []),...t.extra.map((x,i)=>['x'+i, x.title.replace(/（.*/,'')]),...(t.tips_html ? [['tips','提醒']] : []),['gaps','缺漏']];
   let body = '';
-  if (tab === 'days'){
+  if (tab === 'overview'){ body = overviewHTML(t); }
+  else if (tab === 'weather'){ body = `<section class="sec"><h2>天氣</h2><div class="in rich"><p>出發前再查札幌與雪場天氣，滑雪日留意風速與纜車運行。</p><ul><li><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">日本氣象廳・北海道天氣</a></li><li><a href="https://www.snow-forecast.com/resorts/Sapporo-Teine/6day/mid" target="_blank" rel="noopener">手稻雪況預報</a></li><li><a href="https://www.snow-forecast.com/resorts/Sapporo-Kokusai/6day/mid" target="_blank" rel="noopener">札幌國際雪況預報</a></li></ul></div></section>`; }
+  else if (tab === 'days'){
     const td = t.days.findIndex(d => { const m = d.date.match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/) || d.date.match(/(\w{3}) (\d{1,2})/); if (!m) return false;
       const mon = isNaN(m[1]) ? 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(m[1])/3+1 : +m[1]; const x = new Date(+t.year, mon-1, +m[2]); return x.getTime() === today.getTime(); });
     body = `<nav class="strip" aria-label="跳到某一天">${t.days.map((d,i) => `<a href="#${t.id}--days--${i}" class="${i===td?'today':''}" aria-label="Day ${esc(d.num)}"><b>${esc(d.num.length>3?d.num:'D'+d.num.replace(/^0/,''))}</b>${esc((d.date.match(/\d{1,2}[\/月]\d{1,2}|\w{3} \d{1,2}/)||[''])[0].replace('月','/').replace(/^(\w{3}) 0?/,(m,a)=>({NOV:'11/',JUN:'6/'}[a]||a+' ')))}</a>`).join('')}</nav>`
@@ -229,10 +276,14 @@ function trip(id, tab){
       h = `<div class="pack">${li.map((p,i)=>`<label><input type="checkbox" data-p="${i}" ${ck[i]?'checked':''}><span>${p}</span></label>`).join('')}</div><p class="note">勾選只存在這支手機的瀏覽器。</p>`; }
     body = `<section class="sec"><h2>${esc(x.title)}</h2><div class="in rich">${h}</div></section>`;
   }
-  app.innerHTML = `<div style="--c:${C[t.id]}"><header class="hd"><a class="back" href="#">‹ 全部旅程</a>
+  const head = t.id==='sapporo-2027' ? `<header class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Odori_Park_Sapporo_Snow_Festival_2007.JPG?width=1600" alt="札幌大通公園雪景"><div class="hero-in"><a class="back" href="#">‹ 全部旅程</a>
+    <div class="pills"><span class="pill">${status(t)}・機票住宿已訂</span><span class="pill glass">${esc(t.length)}・2 人</span></div>
+    <h1>台灣 → 札幌</h1><div class="sub2">${esc(t.dates)}・${esc(t.name)}・${esc(t.who)}・${esc(t.theme)}</div></div></header>`
+    : `<header class="hd"><a class="back" href="#">‹ 全部旅程</a>
     <div class="tagrow"><span>${status(t)}</span><span class="soft">${esc(t.length)}</span></div>
     <h1>${esc(t.name)}</h1><div class="en">${esc(t.en)}</div>
-    <div class="facts"><div><b>日期</b>${esc(t.dates)}</div><div><b>同行／形式</b>${esc(t.who)}</div></div></header>
+    <div class="facts"><div><b>日期</b>${esc(t.dates)}</div><div><b>同行／形式</b>${esc(t.who)}</div></div></header>`;
+  app.innerHTML = `<div class="${t.id==='sapporo-2027'?'yz':''}" style="--c:${C[t.id]}">${head}
     <nav class="tabs" role="tablist">${tabs.map(([k,v]) => `<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${esc(v)}${k==='gaps'&&open(t.id)?' '+open(t.id):''}</button>`).join('')}</nav>
     ${body}</div>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = t.id + '--' + b.dataset.tab; });
